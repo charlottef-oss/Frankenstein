@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frankenstein Interactive Experience</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: linear-gradient(to bottom, #0d1117, #1f2937);
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(0,0,0,0.4);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    p.subtitle {
+      font-size: 1.2rem;
+      color: #d1d5db;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    button {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #059669;
+    }
+
+    .quote {
+      font-style: italic;
+      font-size: 1.2rem;
+      padding: 15px;
+      border-left: 4px solid #10b981;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .monster {
+      width: 220px;
+      margin: 20px auto;
+      display: block;
+      filter: drop-shadow(0 0 20px #34d399);
+      transition: transform 0.4s ease;
+    }
+
+    .monster:hover {
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .image-slot {
+      margin-top: 25px;
+      border: 2px dashed rgba(255,255,255,0.25);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .image-slot img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+
+    .image-slot p {
+      color: #d1d5db;
+      margin: 0;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .timeline-item {
+      background: rgba(255,255,255,0.04);
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .quiz-options button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    #result {
+      margin-top: 18px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .correct {
+      background: rgba(34,197,94,0.2);
+      color: #86efac;
+      border: 1px solid #22c55e;
+    }
+
+    .incorrect {
+      background: rgba(239,68,68,0.2);
+      color: #fca5a5;
+      border: 1px solid #ef4444;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Frankenstein</h1>
+    <p class="subtitle">An Interactive Journey Through Mary Shelley's Gothic Classic</p>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>About the Novel</h2>
+      <p>
+        <span style="font-weight:bold;">Frankenstein</span> was written by
+        <span style="color:#34d399;">Mary Shelley</span> in 1818.
+        The story follows Victor Frankenstein, a scientist obsessed with creating life.
+      </p>
+
+      <img
+        class="monster"
+        src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?q=80&w=1200&auto=format&fit=crop"
+        alt="Frankenstein Monster"
+      />
+
+      <button onclick="showQuote()">Reveal Famous Quote</button>
+
+      <div id="quoteBox" class="quote" style="display:none;"></div>
+
+      <div class="image-slot">
+        <p>Frankenstein from Hotel Transylvania</p>
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop" alt="Frankenstein themed image">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Story Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>1. Creation</h3>
+          <p>Victor Frankenstein creates a living being from assembled body parts.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>2. Rejection</h3>
+          <p>Terrified by his creation, Victor abandons the creature.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>3. Revenge</h3>
+          <p>The creature seeks revenge after suffering loneliness and cruelty.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>4. Tragedy</h3>
+          <p>Victor and the creature pursue each other across icy landscapes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Interactive Quiz</h2>
+      <p>Who wrote <em>Frankenstein</em>?</p>
+
+      <div class="quiz-options">
+        <button onclick="checkAnswer('wrong')">Bram Stoker</button>
+        <button onclick="checkAnswer('correct')">Mary Shelley</button>
+        <button onclick="checkAnswer('wrong')">Edgar Allan Poe</button>
+      </div>
+
+      <div id="result"></div>
+
+      <hr style="margin:30px 0; border-color:rgba(255,255,255,0.1);">
+
+      <h3>Retrieval Questions — Letter 1</h3>
+      <p>Test your knowledge of the opening letter from the novel.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>1. Who writes the letters at the beginning of the novel?</h4>
+          <button onclick="toggleAnswer('a1')">Show Answer</button>
+          <p id="a1" style="display:none; margin-top:10px;"><strong>Answer:</strong> Robert Walton.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>2. Where is Walton traveling?</h4>
+          <button onclick="toggleAnswer('a2')">Show Answer</button>
+          <p id="a2" style="display:none; margin-top:10px;"><strong>Answer:</strong> Toward the North Pole and the Arctic regions.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>3. Who receives Walton’s letters?</h4>
+          <button onclick="toggleAnswer('a3')">Show Answer</button>
+          <p id="a3" style="display:none; margin-top:10px;"><strong>Answer:</strong> His sister, Margaret Saville.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>4. What is Walton searching for?</h4>
+          <button onclick="toggleAnswer('a4')">Show Answer</button>
+          <p id="a4" style="display:none; margin-top:10px;"><strong>Answer:</strong> Scientific discovery, adventure, and fame.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>5. How does Walton feel emotionally during the voyage?</h4>
+          <button onclick="toggleAnswer('a5')">Show Answer</button>
+          <p id="a5" style="display:none; margin-top:10px;"><strong>Answer:</strong> Lonely and eager for friendship.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>6. What motivates Walton to continue his dangerous journey?</h4>
+          <button onclick="toggleAnswer('a6')">Show Answer</button>
+          <p id="a6" style="display:none; margin-top:10px;"><strong>Answer:</strong> His ambition and desire for glory and discovery.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Vocabulary from Letter 1</h2>
+      <p>Important vocabulary words from the opening letter of <em>Frankenstein</em>.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>Ardent</h4>
+          <p><strong>Meaning:</strong> Passionate and enthusiastic.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Inestimable</h4>
+          <p><strong>Meaning:</strong> Too valuable to measure.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Procure</h4>
+          <p><strong>Meaning:</strong> To obtain or get something.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Resolution</h4>
+          <p><strong>Meaning:</strong> Strong determination.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Solitude</h4>
+          <p><strong>Meaning:</strong> The state of being alone.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Visionary</h4>
+          <p><strong>Meaning:</strong> Someone with imaginative or ambitious ideas.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Perpetual</h4>
+          <p><strong>Meaning:</strong> Unending.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Diffusing</h4>
+          <p><strong>Meaning:</strong> Spreading something widely.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Hitherto</h4>
+          <p><strong>Meaning:</strong> Up until now.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Preceding Navigators</h4>
+          <p><strong>Meaning:</strong> Guided the way earlier in time.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Heavenly Bodies</h4>
+          <p><strong>Meaning:</strong> Natural objects that exist in space.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Celestial Observations</h4>
+          <p><strong>Meaning:</strong> Tracking the stars.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Ardent Curiosity</h4>
+          <p><strong>Meaning:</strong> Fierce desire to learn more about things.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Prediction Activity — Looking Ahead to Letter 2</h2>
+      <p>Use clues from Letter 1 to predict what may happen next in the story.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>Prediction Question 1</h4>
+          <p>Do you think Walton’s journey will be successful or dangerous? Why?</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Prediction Question 2</h4>
+          <p>What kind of person do you think Walton will meet during his expedition?</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Prediction Question 3</h4>
+          <p>Why do you think Walton feels lonely? How might this affect the story?</p>
+        </div>
+
+        <div class="timeline-item">
+          <h4>Prediction Question 4</h4>
+          <p>What dangers could exist in the Arctic setting?</p>
+        </div>
+      </div>
+
+      <button onclick="showPredictionTip()" style="margin-top:20px;">Reveal Prediction Hint</button>
+      <div id="predictionTip" class="quote" style="display:none;">
+        Think carefully about Walton’s ambition and obsession with discovery. These ideas may become very important later in the novel.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Themes</h2>
+      <p>Mary Shelley explores powerful ideas throughout <em>Frankenstein</em>. Each theme below is shown in its own separate box.</p>
+    </div>
+
+    <div class="card">
+      <h3>Scientific Ambition</h3>
+      <p>Victor Frankenstein becomes obsessed with discovering the secret of life. His ambition causes suffering for himself and others.</p>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOVJvkYafXs3nkOuPD1s7c7hSk-PwfrxkNDw&s" alt="Frankenstein laboratory" style="width:100%; border-radius:10px; margin-top:10px;">
+    </div>
+
+    <div class="card">
+      <h3>Isolation and Loneliness</h3>
+      <p>Both Walton and the Creature experience deep loneliness. Shelley shows how isolation can affect emotions and behaviour.</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Old_books_and_candles.jpg/640px-Old_books_and_candles.jpg" alt="Isolation and loneliness" style="width:100%; border-radius:10px; margin-top:10px;">
+    </div>
+
+    <div class="card">
+      <h3>The Danger of Knowledge</h3>
+      <p>The novel warns readers about pursuing knowledge without thinking about the consequences.</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Old_books_and_candles.jpg/640px-Old_books_and_candles.jpg" alt="Danger of knowledge" style="width:100%; border-radius:10px; margin-top:10px;">
+    </div>
+
+    <div class="card">
+      <h3>Humanity and Compassion</h3>
+      <p>The Creature longs for kindness and acceptance. Shelley asks readers what it truly means to be human.</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Reading_by_candlelight.jpg/640px-Reading_by_candlelight.jpg" alt="Compassion and humanity" style="width:100%; border-radius:10px; margin-top:10px;">
+
+      <div class="quote" style="margin-top:25px;">
+        “Learn from me, if not by my precepts, at least by my example.” — Victor Frankenstein
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Interactive Frankenstein Experience • Inspired by Mary Shelley's novel
+  </footer>
+
+  <script>
+    function checkAnswer(answer) {
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+
+      if (answer === 'correct') {
+        result.className = 'correct';
+        result.innerHTML = '✅ Correct! Mary Shelley wrote Frankenstein.';
+      } else {
+        result.className = 'incorrect';
+        result.innerHTML = '❌ Incorrect — try again!';
+      }
+    }
+
+    function toggleAnswer(id) {
+      const answer = document.getElementById(id);
+
+      if (answer.style.display === 'none' || answer.style.display === '') {
+        answer.style.display = 'block';
+      } else {
+        answer.style.display = 'none';
+      }
+    }
+
+    function showQuote() {
+      const quoteBox = document.getElementById('quoteBox');
+
+      if (quoteBox.style.display === 'none' || quoteBox.style.display === '') {
+        quoteBox.style.display = 'block';
+        quoteBox.innerHTML = '“Beware; for I am fearless, and therefore powerful.” — The Creature';
+      } else {
+        quoteBox.style.display = 'none';
+      }
+    }
+
+    function showPredictionTip() {
+      const tip = document.getElementById('predictionTip');
+
+      if (tip.style.display === 'none' || tip.style.display === '') {
+        tip.style.display = 'block';
+      } else {
+        tip.style.display = 'none';
+      }
+    }
+
+    // Test checks
+    console.assert(typeof toggleAnswer === 'function', 'toggleAnswer should exist');
+    console.assert(typeof showQuote === 'function', 'showQuote should exist');
+    console.assert(typeof showPredictionTip === 'function', 'showPredictionTip should exist');
+  </script>
+
+</body>
+</html>
